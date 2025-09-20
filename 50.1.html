@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 50.1</title>
+    <style>
+        #numbers {
+        background: gray;
+        padding: 10px;
+        border-radius: 10px;
+        color: white;
+        width: max-content;
+        }
+
+        button {
+        padding: 5px 20px 5px 20px;
+        }
+    </style>
+</head>
+<body>
+    <p id="numbers">3, 23, 7, 17, 42, 9, 22, 4, 33, 88, 13, 27, 10, 64</p>
+    <button onclick="filter(`even`)">even</button>
+    <button onclick="filter(`odd`)">odd</button>
+    <p id="result"></p>
+
+    <script>
+        function filter(type) {
+        let text = document.getElementById("numbers").innerText;
+        let parts = text.split(",");
+        let numbers = [];
+        let filtered = [];
+        for (let i = 0; i < parts.length; i++) {
+            numbers.push(parseInt(parts[i].trim()));
+        }
+        if (type === "even") {
+            filtered = numbers.filter((a) => a % 2 === 0);
+            document.getElementById("result").innerText = filtered;
+        } else {
+            filtered = numbers.filter((a) => a % 2 !== 0);
+            document.getElementById("result").innerText = filtered;
+        }
+        }
+    </script>
+</body>
+</html>
